@@ -1,90 +1,126 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Escolha quem deseja presentear | Caixinha de Natal Virtual{% endblock %}
+{% block title %}Caixinha de Natal | Um presente de carinho{% endblock %}
 
 {% block content %}
-    <div class="pagina-inicial">
-        <section class="hero" aria-labelledby="titulo-boas-vindas">
-            <header class="cabecalho">
-                <a class="marca" href="#inicio" aria-label="Caixinha de Natal Virtual, início">
-                    <span class="marca__simbolo" aria-hidden="true">✦</span>
-                    <span>Caixinha <span class="marca__destaque">de Natal</span></span>
-                </a>
-                <span class="cabecalho__selo">Um gesto de carinho</span>
-            </header>
+    <div class="pagina-inicial" id="inicio">
+        <header class="cabecalho">
+            <a class="marca" href="#inicio" aria-label="Caixinha de Natal, início">
+                <span class="marca__simbolo" aria-hidden="true">✦</span>
+                <span class="marca__nome">Caixinha <span>de Natal</span></span>
+            </a>
+            <nav class="navegacao" aria-label="Navegação principal">
+                <a href="#inicio" aria-current="page">Início</a>
+                <a href="#valores">O espírito do Natal</a>
+                <a href="#participantes">Participantes</a>
+            </nav>
+            <a class="botao-cabecalho" href="#participantes">
+                Fazer parte <span aria-hidden="true">↗</span>
+            </a>
+        </header>
 
-            <div class="hero__conteudo" id="inicio">
+        <main>
+            <section class="hero" aria-labelledby="titulo-boas-vindas">
                 <div class="hero__texto">
-                    <p class="sobretitulo">Bem-vindo à Caixinha de Natal Virtual</p>
-                    <h1 id="titulo-boas-vindas">Um gesto de carinho pode iluminar o Natal.</h1>
+                    <p class="sobretitulo"><span aria-hidden="true">✦</span> Um gesto de carinho muda tudo</p>
+                    <h1 id="titulo-boas-vindas">O Natal fica mais bonito quando <em>é compartilhado.</em></h1>
                     <p class="hero__descricao">
-                        Escolha uma pessoa e compartilhe o espírito natalino em um gesto feito com carinho.
+                        Uma pequena caixinha, muitos bons sentimentos. Encontre alguém para presentear e espalhe a alegria do Natal.
                     </p>
-                    <a class="botao-conhecer" href="#pessoas">
-                        Conhecer as pessoas
-                        <span aria-hidden="true">↓</span>
-                    </a>
                 </div>
 
                 <div
                     class="cena-natalina"
                     id="cena-natalina"
                     role="img"
-                    aria-label="Cena natalina decorativa com árvore e presentes"
+                    aria-label="Vila natalina em miniatura, com casinhas iluminadas, pinheiros e neve"
                 >
-                    <div class="cena-natalina__luz" aria-hidden="true"></div>
-                    <div class="cena-natalina__estrela cena-natalina__estrela--uma" aria-hidden="true">✦</div>
-                    <div class="cena-natalina__estrela cena-natalina__estrela--duas" aria-hidden="true">✧</div>
-                    <div class="cena-natalina__arvore" aria-hidden="true"></div>
-                    <div class="cena-natalina__tronco" aria-hidden="true"></div>
-                    <div class="cena-natalina__presente cena-natalina__presente--um" aria-hidden="true"></div>
-                    <div class="cena-natalina__presente cena-natalina__presente--dois" aria-hidden="true"></div>
-                    <div class="cena-natalina__chao" aria-hidden="true"></div>
-                    <p class="cena-natalina__legenda" aria-hidden="true">Natal é tempo de compartilhar</p>
+                    <div class="cena-natalina__brilho" aria-hidden="true"></div>
+                    <div class="cena-natalina__fallback" aria-hidden="true">
+                        <span class="fallback-estrela fallback-estrela--um">✦</span>
+                        <span class="fallback-estrela fallback-estrela--dois">✧</span>
+                        <span class="fallback-pinheiro fallback-pinheiro--um"></span>
+                        <span class="fallback-casa fallback-casa--um"></span>
+                        <span class="fallback-casa fallback-casa--dois"></span>
+                        <span class="fallback-pinheiro fallback-pinheiro--dois"></span>
+                        <span class="fallback-neve"></span>
+                    </div>
+                    <span class="cena-natalina__legenda">Uma vila cheia de bons desejos</span>
                 </div>
-            </div>
-            <div class="hero__linha" aria-hidden="true"></div>
-        </section>
 
-        <section class="secao-pessoas" id="pessoas" aria-labelledby="titulo-lista-pessoas">
-            <header class="secao-pessoas__cabecalho">
-                <p class="sobretitulo">Um presente de cada vez</p>
-                <h2 id="titulo-lista-pessoas">Escolha quem deseja presentear</h2>
-                <p>Conheça as pessoas participantes da Caixinha de Natal.</p>
-            </header>
+                <a class="convite-deslizar" href="#valores">
+                    <span aria-hidden="true">↓</span> Descubra a magia da caixinha
+                </a>
+            </section>
 
-            {% if pessoas %}
-                <div class="lista-pessoas">
-                    {% for pessoa in pessoas %}
-                        <article class="cartao-pessoa">
-                            <span class="cartao-pessoa__detalhe" aria-hidden="true">✦</span>
-                            <div class="cartao-pessoa__conteudo">
-                                <span class="cartao-pessoa__rotulo">Com carinho para</span>
-                                <h3>{{ pessoa.nome }}</h3>
-                            </div>
-                            <span class="cartao-pessoa__brilho" aria-hidden="true"></span>
-                        </article>
-                    {% endfor %}
+            <section class="valores" id="valores" aria-label="Valores do Natal">
+                <div class="valor"><span aria-hidden="true">♡</span><p>Carinho</p></div>
+                <div class="valor"><span aria-hidden="true">✧</span><p>Partilha</p></div>
+                <div class="valor"><span aria-hidden="true">❄</span><p>Esperança</p></div>
+                <div class="valor"><span aria-hidden="true">✦</span><p>União</p></div>
+                <div class="valor"><span aria-hidden="true">☆</span><p>Alegria</p></div>
+                <div class="valor"><span aria-hidden="true">❋</span><p>Generosidade</p></div>
+            </section>
+
+            <section class="secao-pessoas" id="participantes" aria-labelledby="titulo-lista-pessoas">
+                <div class="secao-pessoas__cabecalho">
+                    <div>
+                        <p class="sobretitulo">Presentes que aquecem o coração</p>
+                        <h2 id="titulo-lista-pessoas">Escolha quem deseja presentear</h2>
+                        <p class="secao-pessoas__descricao">Cada gesto faz a diferença. Conheça as pessoas participantes.</p>
+                    </div>
+                    {% if pessoas %}
+                        <span class="contador-pessoas" id="contador-pessoas" aria-live="polite"></span>
+                    {% endif %}
                 </div>
-            {% else %}
-                <p class="lista-vazia" role="status">
-                    No momento, não há pessoas disponíveis. Volte em breve para conferir as novidades.
-                </p>
-            {% endif %}
-        </section>
+
+                {% if pessoas %}
+                    <div class="filtros-pessoas">
+                        <label class="campo-busca" for="busca-pessoas">
+                            <span aria-hidden="true">⌕</span>
+                            <input id="busca-pessoas" type="search" placeholder="Buscar uma pessoa..." autocomplete="off">
+                        </label>
+                        <label class="campo-ordem" for="ordem-pessoas">
+                            <span class="campo-ordem__rotulo">Organizar</span>
+                            <select id="ordem-pessoas">
+                                <option value="az">Nome: A a Z</option>
+                                <option value="za">Nome: Z a A</option>
+                            </select>
+                            <span aria-hidden="true">⌄</span>
+                        </label>
+                    </div>
+
+                    <div class="lista-pessoas" id="lista-pessoas" aria-live="polite">
+                        {% for pessoa in pessoas %}
+                            <a class="cartao-pessoa" href="{% url 'pagamentos:contribuir' pessoa.pk %}" data-nome="{{ pessoa.nome|lower }}">
+                                <span class="cartao-pessoa__selo" aria-hidden="true">✦</span>
+                                <div class="cartao-pessoa__conteudo">
+                                    <span class="cartao-pessoa__rotulo">Com carinho para</span>
+                                    <h3>{{ pessoa.nome }}</h3>
+                                </div>
+                                <span class="cartao-pessoa__presente" aria-hidden="true">🎁</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                    <p class="sem-resultados" id="sem-resultados" hidden>Nenhuma pessoa encontrada. Tente buscar por outro nome.</p>
+                {% else %}
+                    <p class="lista-vazia" role="status">
+                        No momento, não há pessoas disponíveis. Volte em breve para conferir as novidades.
+                    </p>
+                {% endif %}
+            </section>
+        </main>
 
         <footer class="rodape">
-            <span class="rodape__simbolo" aria-hidden="true">✦</span>
-            <p>Caixinha de Natal Virtual</p>
+            <a class="rodape__marca" href="#inicio"><span aria-hidden="true">✦</span> Caixinha de Natal</a>
+            <p>Feito com carinho para compartilhar a alegria do Natal.</p>
+            <a class="rodape__topo" href="#inicio">Voltar ao início ↑</a>
         </footer>
     </div>
 {% endblock %}
 
 {% block extra_js %}
-    <script
-        type="module"
-        src="{% static 'js/natal/main.js' %}"
-        onerror="console.error('Falha ao carregar os módulos da cena Three.js:', event)"
-    ></script>
+    <script type="module" src="{% static 'js/natal/main.js' %}"></script>
+    <script defer src="{% static 'js/natal/participantes.js' %}"></script>
 {% endblock %}

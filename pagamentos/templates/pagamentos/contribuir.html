@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contribuir para {{ pessoa.nome }} | Caixinha de Natal{% endblock %}
+
+{% block content %}
+    <div class="pagina-pix">
+        <a class="pagina-pix__voltar" href="{% url 'lista_pessoas' %}">← Voltar para as pessoas</a>
+
+        <section class="cartao-pix" aria-labelledby="titulo-pix">
+            <p class="sobretitulo">Um gesto de carinho</p>
+            <h1 id="titulo-pix">Contribua para {{ pessoa.nome }}</h1>
+            <p class="pagina-pix__descricao">
+                O valor é definido por você no aplicativo do seu banco. Confira o nome do recebedor antes de concluir.
+            </p>
+
+            {% if pix_copia_e_cola %}
+                <div class="pix-qr-code">
+                    <img
+                        src="data:image/svg+xml;base64,{{ qr_code_svg_base64 }}"
+                        alt="QR Code Pix para contribuir com {{ pessoa.nome }}"
+                        width="240"
+                        height="240"
+                    >
+                    <p>Escaneie o QR Code com o aplicativo do seu banco.</p>
+                </div>
+                <div class="pix-copia-cola">
+                    <label for="codigo-pix">Pix Copia e Cola</label>
+                    <textarea id="codigo-pix" readonly rows="5" spellcheck="false">{{ pix_copia_e_cola }}</textarea>
+                    <button class="pix-copia-cola__botao" type="button" data-copiar-pix>
+                        Copiar código Pix
+                    </button>
+                    <p class="pix-copia-cola__status" data-status-copia role="status" aria-live="polite"></p>
+                </div>
+            {% else %}
+                <p class="pix-indisponivel" role="status">
+                    O Pix desta pessoa ainda está sendo configurado. Tente novamente mais tarde.
+                </p>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    {% if pix_copia_e_cola %}
+        <script defer src="{% static 'js/natal/pix.js' %}"></script>
+    {% endif %}
+{% endblock %}

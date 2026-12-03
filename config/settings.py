@@ -10,22 +10,63 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure--4$7@d4ur#dgk%!gm%twb=4as*7gb34@=++ftg9&0zt3jp)!z@'
+def _variavel_booleana(nome, padrao):
+    valor = os.environ.get(nome)
+    if valor is None:
+        return padrao
+    return valor.strip().lower() in {"1", "true", "yes", "on"}
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+def _lista_de_ambiente(nome, padrao=()):
+    valor = os.environ.get(nome)
+    if valor is None:
+        return list(padrao)
+    return [item.strip() for item in valor.split(",") if item.strip()]
+
+
+DEBUG = _variavel_booleana("DJANGO_DEBUG", True)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "Defina DJANGO_SECRET_KEY no ambiente de produção."
+        )
+    SECRET_KEY = "django-insecure-development-only-not-for-deployment"
+
+ALLOWED_HOSTS = _lista_de_ambiente(
+    "DJANGO_ALLOWED_HOSTS",
+    ("127.0.0.1", "localhost", "192.168.18.214") if DEBUG else (),
+)
+CSRF_TRUSTED_ORIGINS = _lista_de_ambiente("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+SECURE_SSL_REDIRECT = _variavel_booleana(
+    "DJANGO_SECURE_SSL_REDIRECT", not DEBUG
+)
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "0"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = _variavel_booleana(
+    "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", False
+)
+SECURE_HSTS_PRELOAD = _variavel_booleana("DJANGO_SECURE_HSTS_PRELOAD", False)
+X_FRAME_OPTIONS = "DENY"
 
 
 # Application definition
@@ -108,6 +149,9 @@ LANGUAGE_CODE = 'pt-br'
 
 TIME_ZONE = 'America/Sao_Paulo'
 
+# Cidade de referência usada no BR Code dos Pix da Caixinha.
+PIX_CIDADE_RECEBEDOR = os.environ.get("PIX_CIDADE_RECEBEDOR", "MACAE")
+
 USE_I18N = True
 
 USE_TZ = True
@@ -116,15 +160,32 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+if DEBUG:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
+else:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.environ.get("DJANGO_EMAIL_HOST", ""),
+                "port": int(os.environ.get("DJANGO_EMAIL_PORT", "587")),
+                "username": os.environ.get("DJANGO_EMAIL_USERNAME", ""),
+                "password": os.environ.get("DJANGO_EMAIL_PASSWORD", ""),
+                "use_tls": _variavel_booleana("DJANGO_EMAIL_USE_TLS", True),
+                "use_ssl": _variavel_booleana("DJANGO_EMAIL_USE_SSL", False),
+                "timeout": int(os.environ.get("DJANGO_EMAIL_TIMEOUT", "10")),
+            },
+        },
+    }
